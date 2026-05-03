@@ -26,3 +26,4 @@ ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=
 7fd51be	1.000000	keep	GBT n=30 lr=0.5 depth=5 no extras — PERFECT SCORE cleanest model
 c79e749	1.000000	keep	GBT depth=3 lr=0.5 n=50 — PERFECT SCORE smaller total nodes than depth=5
 3a87c74	1.000000	keep	GBT depth=2 lr=0.5 n=100 — PERFECT SCORE 300 total nodes
+c8c94f2	0.985000	discard	GBT depth=1 stumps n=200 — 0.985 stumps too weak

@@ -160,3 +160,9 @@ Change: max_depth 3→2, n_estimators 50→100.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 100 near-stumps achieves perfect score)
 Takeaway: Even depth-2 trees suffice in an ensemble; the data separability is robust.
 
+--- Exp 28 | commit: c8c94f2 ---
+Reasoning: Pure decision stumps (depth=1) with many iterations — like AdaBoost.
+Change: max_depth 2→1, n_estimators 100→200.
+Result: train=0.9856 test=0.9850 → discard (depth=1 cannot model feature interactions; significant underfitting)
+Takeaway: depth=2 is the minimum; depth=1 stumps cannot learn the necessary feature interactions for this dataset.
+
