@@ -19,3 +19,4 @@ ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=
 85f6915	1.000000	keep	GBT lr=0.3 n=50 depth=5 — PERFECT SCORE simplest yet
 1335e71	1.000000	keep	GBT lr=0.5 n=30 depth=5 — PERFECT SCORE 30 trees only
 8a5cef1	0.997900	discard	GBT lr=1.0 n=15 — train=0.9983 too aggressive lr
+27d8cac	0.999900	discard	GBT lr=0.5 n=20 — test=0.9999 n=30 is minimum

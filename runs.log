@@ -118,3 +118,9 @@ Change: lr 0.5→1.0, n_estimators 30→15.
 Result: train=0.9983 test=0.9979 → discard (lr=1.0 is too aggressive; model doesn't converge properly)
 Takeaway: lr=1.0 causes instability; lr=0.5 with n=30 is near the optimal simplicity boundary.
 
+--- Exp 21 | commit: 27d8cac ---
+Reasoning: Try n=20 to find absolute minimum estimator count at lr=0.5.
+Change: n_estimators 30→20.
+Result: train=0.9998 test=0.9999 → discard (n=20 insufficient; n=30 is minimum for 1.0000 at lr=0.5)
+Takeaway: n=30, lr=0.5 is the simplest confirmed configuration for perfect score.
+
