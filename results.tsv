@@ -32,3 +32,4 @@ cc845fa	0.976400	discard	AdaBoost n=200 lr=0.5 — 0.9764 stump base learner too
 343fe36	1.000000	keep	GBT depth=2 lr=0.7 n=75 — PERFECT SCORE 225 total max nodes
 70370dd	0.999700	discard	GBT depth=2 lr=0.7 n=50 — 0.9997 n=75 is min
 6e18211	1.000000	keep	GBT depth=2 lr=0.9 n=60 — PERFECT SCORE 180 max nodes
+5652fa3	1.000000	keep	GBT depth=2 lr=0.9 n=50 — PERFECT SCORE 150 max nodes

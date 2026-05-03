@@ -196,3 +196,9 @@ Change: lr 0.7→0.9, n_estimators 75→60.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 60 trees at depth=2 = 180 max nodes, new simplest)
 Takeaway: lr=0.9 achieves 1.0000 with only 60 trees; still improving simplicity.
 
+--- Exp 34 | commit: 5652fa3 ---
+Reasoning: Try n=50 at lr=0.9 to simplify further.
+Change: n_estimators 60→50.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 150 max nodes, even simpler)
+Takeaway: 50 trees at depth=2 is sufficient; continuing to push minimum boundary.
+
