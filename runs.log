@@ -178,3 +178,9 @@ Change: Replaced GBT with AdaBoostClassifier(n=200, lr=0.5) — uses decision st
 Result: train=0.9768 test=0.9764 → discard (stumps base learner too weak; GBT is far superior)
 Takeaway: AdaBoost with stumps cannot model the feature interactions needed; GBT remains the winning approach.
 
+--- Exp 31 | commit: 343fe36 ---
+Reasoning: Higher lr=0.7 might reach 1.0000 with fewer trees than n=100.
+Change: lr 0.5→0.7, n_estimators 100→75.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 75 trees at depth=2, 225 max nodes)
+Takeaway: lr=0.7 works with n=75; continuing to reduce n.
+
