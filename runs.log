@@ -136,3 +136,9 @@ Change: n_estimators 30→20.
 Result: train=0.9998 test=0.9997 → discard (n=20 insufficient even without stochastic subsampling)
 Takeaway: n=30 is the confirmed minimum for perfect score; n=20 misses at least one decision boundary.
 
+--- Exp 24 | commit: 972872f ---
+Reasoning: A single fully-grown tree is dramatically simpler than GBT ensemble; if it achieves 1.0000, that would be the ultimate simplification.
+Change: Replaced GradientBoostingClassifier with DecisionTreeClassifier (no max_depth).
+Result: train=1.0000 test=0.9999 → discard (single tree can't resolve the last test error that GBT ensemble fixes)
+Takeaway: The dataset requires ensemble correction for the last error; a single decision tree is insufficient for 1.0000.
+
