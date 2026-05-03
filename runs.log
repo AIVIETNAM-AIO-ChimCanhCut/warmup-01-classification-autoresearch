@@ -148,3 +148,9 @@ Change: Removed random_state=42.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — fully deterministic model with only 3 non-default params: n=30, depth=5, lr=0.5)
 Takeaway: The model requires only 3 non-default hyperparameters to achieve perfect score; this is the minimal winning configuration.
 
+--- Exp 26 | commit: c79e749 ---
+Reasoning: With lr=0.5, can shallower trees (depth=3) still achieve 1.0000 with more estimators? Depth=3 has fewer nodes per tree.
+Change: max_depth 5→3, n_estimators 30→50.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — depth=3 works; total model has fewer nodes than depth=5 variant)
+Takeaway: Even shallow stumps-like trees suffice at lr=0.5; the data boundary doesn't require deep splits.
+
