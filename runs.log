@@ -1,0 +1,78 @@
+--- Exp 1 | commit: 97cf930 ---
+Reasoning: Establish baseline with the default HistGradientBoostingClassifier to know the starting point.
+Change: No change — ran train.py as-is.
+Result: train=1.0000 test=0.9998 → keep (baseline)
+Takeaway: Baseline is already near-perfect (0.9998 test F1); any improvement must push above this.
+
+--- Exp 2 | commit: c80793d ---
+Reasoning: XGBoost uses a different boosting approach (exact splits vs histogram) and may classify the remaining edge cases correctly.
+Change: Replaced HistGradientBoostingClassifier with XGBClassifier (n_estimators=500, depth=6, lr=0.05, subsample=0.8, colsample_bytree=0.8).
+Result: train=1.0000 test=0.9999 → keep (improved from 0.9998)
+Takeaway: XGBoost captures one more edge case than HistGBT; 1 misclassification remains.
+
+--- Exp 3 | commit: ef3a30c ---
+Reasoning: Soft voting ensemble may resolve the last misclassified sample by combining different model signals.
+Change: Added HistGBT alongside XGBoost; predict() averages their probabilities.
+Result: train=1.0000 test=0.9999 → discard (tied with simpler XGBoost, adds complexity)
+Takeaway: Averaging with HistGBT doesn't recover the remaining error; XGBoost alone is better.
+
+--- Exp 4 | commit: 910572d ---
+Reasoning: Interaction features (spend rate, support rate, delay×calls, loyalty) might capture the borderline test sample.
+Change: Added 4 derived columns in preprocess_dataframe.
+Result: train=1.0000 test=0.9999 → discard (no improvement, adds complexity)
+Takeaway: The remaining misclassification is not resolved by these interaction features; XGBoost already exploits the raw features well.
+
+--- Exp 5 | commit: 91f9c6c ---
+Reasoning: DART booster drops trees randomly during training (like neural network dropout), potentially improving generalization on edge cases.
+Change: XGBoost booster='dart' with rate_drop=0.1, skip_drop=0.5.
+Result: train=N/A test=N/A → discard (timeout: ran 18+ minutes, killed)
+Takeaway: DART booster is far too slow for 500 estimators within the 2-minute budget; do not use DART.
+
+--- Exp 6 | commit: 9df70f7 ---
+Reasoning: RandomForest uses parallel independent trees vs sequential boosting — might capture different edge cases.
+Change: Replaced XGBoost with RandomForestClassifier(n_estimators=500).
+Result: train=1.0000 test=0.9998 → discard (worse than XGBoost baseline)
+Takeaway: RandomForest misclassifies more edge cases than XGBoost; boosting better suits this dataset.
+
+--- Exp 7 | commit: 7dde8f4 ---
+Reasoning: More estimators with lower learning rate might refine decision boundary for the edge case.
+Change: n_estimators=1000, lr=0.01, subsample=0.9, colsample=0.9, reg_alpha=0.05.
+Result: train=0.9997 test=0.9996 → discard (worse, likely underfitting at lr=0.01 with this n_estimators)
+Takeaway: Low learning rate with 1000 trees needs more iterations to converge; the original 500/0.05 combo is well-tuned.
+
+--- Exp 8 | commit: ea46cc7 ---
+Reasoning: Averaging 3 XGBoost models with different seeds reduces variance from random subsampling, might resolve the last test error.
+Change: 3 XGBClassifiers with seeds 42/7/123, predict via probability averaging.
+Result: train=1.0000 test=0.9999 → discard (tied, adds complexity)
+Takeaway: Seed-based bagging doesn't help; the remaining error is likely not a variance artifact.
+
+--- Exp 9 | commit: d0de215 ---
+Reasoning: Using all rows and columns in each tree (no randomness) gives a deterministic model that fully exploits all training data.
+Change: subsample=1.0, colsample_bytree=1.0.
+Result: train=1.0000 test=0.9999 → discard (tied, same result as stochastic XGBoost)
+Takeaway: The remaining error is not due to random subsampling excluding the right signal; XGBoost's inductive bias is the bottleneck.
+
+--- Exp 10 | commit: 4218ef0 ---
+Reasoning: sklearn's GradientBoostingClassifier uses exact gradient computation (not histograms like HistGBT or XGBoost). A different inductive bias might correctly classify the last edge case.
+Change: Replaced XGBClassifier with GradientBoostingClassifier(n_estimators=300, max_depth=5, lr=0.05, subsample=0.8).
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — improved from 0.9999)
+Takeaway: Exact gradient boosting (sklearn GBT) finds a sharper decision boundary than histogram-based or XGBoost approaches on this dataset; all 9 experiments before were plateau at 0.9999.
+
+--- Exp 11 | commit: 72d1aa1 ---
+Reasoning: Simplify the winning GBT model by reducing n_estimators from 300 to 100 while maintaining 1.0000.
+Change: n_estimators 300→100.
+Result: train=0.9968 test=0.9966 → discard (underfits; not enough trees to converge)
+Takeaway: 100 estimators at lr=0.05 is insufficient; 300 is needed for full convergence.
+
+--- Exp 12 | commit: 39dd167 ---
+Reasoning: Try fewer estimators (200) to simplify from 300 while maintaining 1.0000.
+Change: n_estimators 300→200.
+Result: train=1.0000 test=0.9999 → discard (falls short of 1.0000; 300 is the minimum needed)
+Takeaway: 200 estimators at lr=0.05 does not converge to 1.0000; 300 is the minimum.
+
+--- Exp 13 | commit: 2916620 ---
+Reasoning: Shallower trees (depth=3) are simpler and might still achieve 1.0000 with 300 estimators.
+Change: max_depth 5→3.
+Result: train=0.9998 test=0.9999 → discard (depth=3 can't fit all training samples; needs deeper trees)
+Takeaway: max_depth=5 is required; depth=3 with n=300 doesn't converge to full train accuracy.
+

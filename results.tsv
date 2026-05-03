@@ -1,1 +1,14 @@
 commit	test_f1	status	description
+97cf930	0.999800	keep	baseline: HistGradientBoostingClassifier max_iter=300 depth=6 lr=0.05
+c80793d	0.999900	keep	XGBoost n_estimators=500 depth=6 lr=0.05 subsample=0.8
+ef3a30c	0.999900	discard	ensemble XGBoost+HistGBT soft vote — tied more complex
+910572d	0.999900	discard	feature engineering (spend_per_month etc) — no improvement over XGBoost alone
+91f9c6c	0.000000	discard	XGBoost DART booster — timeout (>5 min) too slow for 500 estimators
+9df70f7	0.999800	discard	RandomForest n=500 — worse than XGBoost (0.9998 vs 0.9999)
+7dde8f4	0.999600	discard	XGBoost n=1000 lr=0.01 reg_alpha=0.05 — underfit worse than baseline
+ea46cc7	0.999900	discard	bagged XGBoost 3 seeds — tied more complex
+d0de215	0.999900	discard	XGBoost no subsampling — tied deterministic doesn't resolve edge case
+4218ef0	1.000000	keep	sklearn GradientBoostingClassifier n=300 depth=5 lr=0.05 PERFECT SCORE
+72d1aa1	0.999600	discard	GBT n=100 — underfit (train=0.9968 test=0.9966)
+39dd167	0.999900	discard	GBT n=200 — falls to 0.9999 not enough trees at lr=0.05
+2916620	0.999900	discard	GBT depth=3 — train=0.9998 test=0.9999 not converged
