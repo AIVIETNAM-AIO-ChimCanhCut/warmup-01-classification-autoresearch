@@ -172,3 +172,9 @@ Change: n_estimators 100→50.
 Result: train=0.9977 test=0.9975 → discard (n=50 insufficient for depth=2; n=100 confirmed minimum)
 Takeaway: depth=2 requires n=100 for perfect score; total complexity is 300 nodes (min achieved so far).
 
+--- Exp 30 | commit: cc845fa ---
+Reasoning: AdaBoost focuses on misclassified samples iteratively; might resolve edge cases differently from GBT.
+Change: Replaced GBT with AdaBoostClassifier(n=200, lr=0.5) — uses decision stumps by default.
+Result: train=0.9768 test=0.9764 → discard (stumps base learner too weak; GBT is far superior)
+Takeaway: AdaBoost with stumps cannot model the feature interactions needed; GBT remains the winning approach.
+

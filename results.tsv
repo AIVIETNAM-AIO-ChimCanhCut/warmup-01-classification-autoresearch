@@ -28,3 +28,4 @@ c79e749	1.000000	keep	GBT depth=3 lr=0.5 n=50 — PERFECT SCORE smaller total no
 3a87c74	1.000000	keep	GBT depth=2 lr=0.5 n=100 — PERFECT SCORE 300 total nodes
 c8c94f2	0.985000	discard	GBT depth=1 stumps n=200 — 0.985 stumps too weak
 a383ba0	0.997500	discard	GBT depth=2 n=50 — 0.9975 n=100 is min for depth=2
+cc845fa	0.976400	discard	AdaBoost n=200 lr=0.5 — 0.9764 stump base learner too weak
