@@ -25,3 +25,4 @@ ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=
 972872f	0.999900	discard	single DecisionTree — test=0.9999 single tree can't resolve last error
 7fd51be	1.000000	keep	GBT n=30 lr=0.5 depth=5 no extras — PERFECT SCORE cleanest model
 c79e749	1.000000	keep	GBT depth=3 lr=0.5 n=50 — PERFECT SCORE smaller total nodes than depth=5
+3a87c74	1.000000	keep	GBT depth=2 lr=0.5 n=100 — PERFECT SCORE 300 total nodes

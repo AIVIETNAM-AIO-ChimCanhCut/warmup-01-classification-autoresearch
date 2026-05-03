@@ -154,3 +154,9 @@ Change: max_depth 5→3, n_estimators 30→50.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — depth=3 works; total model has fewer nodes than depth=5 variant)
 Takeaway: Even shallow stumps-like trees suffice at lr=0.5; the data boundary doesn't require deep splits.
 
+--- Exp 27 | commit: 3a87c74 ---
+Reasoning: depth=2 (near-stumps) with n=100 — test absolute minimum tree depth.
+Change: max_depth 3→2, n_estimators 50→100.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 100 near-stumps achieves perfect score)
+Takeaway: Even depth-2 trees suffice in an ensemble; the data separability is robust.
+
