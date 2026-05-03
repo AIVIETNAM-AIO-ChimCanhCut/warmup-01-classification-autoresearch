@@ -130,3 +130,9 @@ Change: Removed subsample=0.8.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — model is now n=30, lr=0.5, depth=5 with no other params)
 Takeaway: Deterministic GBT (no stochastic subsampling) with n=30, lr=0.5 achieves 1.0000; cleaner and simpler.
 
+--- Exp 23 | commit: 6a415aa ---
+Reasoning: Try n=20 with subsample=1.0 (deterministic) to see if fewer trees work without stochasticity.
+Change: n_estimators 30→20.
+Result: train=0.9998 test=0.9997 → discard (n=20 insufficient even without stochastic subsampling)
+Takeaway: n=30 is the confirmed minimum for perfect score; n=20 misses at least one decision boundary.
+

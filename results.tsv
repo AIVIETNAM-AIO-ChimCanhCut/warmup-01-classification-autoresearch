@@ -21,3 +21,4 @@ ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=
 8a5cef1	0.997900	discard	GBT lr=1.0 n=15 — train=0.9983 too aggressive lr
 27d8cac	0.999900	discard	GBT lr=0.5 n=20 — test=0.9999 n=30 is minimum
 3b51cf0	1.000000	keep	GBT n=30 lr=0.5 depth=5 no subsample — PERFECT SCORE cleanest yet
+6a415aa	0.999700	discard	GBT n=20 no subsample — test=0.9997 n=30 is confirmed minimum
