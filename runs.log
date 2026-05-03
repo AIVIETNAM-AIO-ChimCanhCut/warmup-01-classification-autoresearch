@@ -184,3 +184,9 @@ Change: lr 0.5→0.7, n_estimators 100→75.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 75 trees at depth=2, 225 max nodes)
 Takeaway: lr=0.7 works with n=75; continuing to reduce n.
 
+--- Exp 32 | commit: 70370dd ---
+Reasoning: Try n=50 to find minimum estimators at depth=2, lr=0.7.
+Change: n_estimators 75→50.
+Result: train=0.9997 test=0.9997 → discard (n=50 too few; n=75 is minimum at lr=0.7)
+Takeaway: 225 total nodes (depth=2, n=75, lr=0.7) is current minimum for perfect score.
+
