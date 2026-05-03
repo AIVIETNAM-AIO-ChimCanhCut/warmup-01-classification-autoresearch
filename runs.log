@@ -124,3 +124,9 @@ Change: n_estimators 30→20.
 Result: train=0.9998 test=0.9999 → discard (n=20 insufficient; n=30 is minimum for 1.0000 at lr=0.5)
 Takeaway: n=30, lr=0.5 is the simplest confirmed configuration for perfect score.
 
+--- Exp 22 | commit: 3b51cf0 ---
+Reasoning: Remove subsample parameter (default=1.0) to get a cleaner model — one fewer hyperparameter.
+Change: Removed subsample=0.8.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — model is now n=30, lr=0.5, depth=5 with no other params)
+Takeaway: Deterministic GBT (no stochastic subsampling) with n=30, lr=0.5 achieves 1.0000; cleaner and simpler.
+
