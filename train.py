@@ -39,9 +39,9 @@ class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
         self._model = GradientBoostingClassifier(
-            n_estimators=150,
+            n_estimators=75,
             max_depth=5,
-            learning_rate=0.1,
+            learning_rate=0.2,
             subsample=0.8,
             random_state=42,
         )
