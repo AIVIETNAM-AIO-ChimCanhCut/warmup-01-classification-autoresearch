@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from xgboost import XGBClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,14 +38,11 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = XGBClassifier(
-            n_estimators=500,
-            max_depth=6,
+        self._model = GradientBoostingClassifier(
+            n_estimators=300,
+            max_depth=5,
             learning_rate=0.05,
             subsample=0.8,
-            colsample_bytree=0.8,
-            use_label_encoder=False,
-            eval_metric="logloss",
             random_state=42,
         )
 
