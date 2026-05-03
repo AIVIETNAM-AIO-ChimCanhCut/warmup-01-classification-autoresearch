@@ -142,3 +142,9 @@ Change: Replaced GradientBoostingClassifier with DecisionTreeClassifier (no max_
 Result: train=1.0000 test=0.9999 → discard (single tree can't resolve the last test error that GBT ensemble fixes)
 Takeaway: The dataset requires ensemble correction for the last error; a single decision tree is insufficient for 1.0000.
 
+--- Exp 25 | commit: 7fd51be ---
+Reasoning: Without subsample and without random_state, GBT is fully deterministic. Remove random_state since it has no effect when subsample=1.0 and max_features=None.
+Change: Removed random_state=42.
+Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — fully deterministic model with only 3 non-default params: n=30, depth=5, lr=0.5)
+Takeaway: The model requires only 3 non-default hyperparameters to achieve perfect score; this is the minimal winning configuration.
+

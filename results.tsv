@@ -23,3 +23,4 @@ ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=
 3b51cf0	1.000000	keep	GBT n=30 lr=0.5 depth=5 no subsample — PERFECT SCORE cleanest yet
 6a415aa	0.999700	discard	GBT n=20 no subsample — test=0.9997 n=30 is confirmed minimum
 972872f	0.999900	discard	single DecisionTree — test=0.9999 single tree can't resolve last error
+7fd51be	1.000000	keep	GBT n=30 lr=0.5 depth=5 no extras — PERFECT SCORE cleanest model
