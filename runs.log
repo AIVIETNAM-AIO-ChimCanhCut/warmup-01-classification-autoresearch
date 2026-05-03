@@ -76,3 +76,9 @@ Change: max_depth 5→3.
 Result: train=0.9998 test=0.9999 → discard (depth=3 can't fit all training samples; needs deeper trees)
 Takeaway: max_depth=5 is required; depth=3 with n=300 doesn't converge to full train accuracy.
 
+--- Exp 14 | commit: 711ec0a ---
+Reasoning: Depth=4 might be simpler than depth=5 while still capturing all patterns for 1.0000.
+Change: max_depth 5→4.
+Result: train=1.0000 test=0.9999 → discard (depth=4 misses the edge case; depth=5 required)
+Takeaway: The winning configuration requires depth=5; shallower trees lose the edge case.
+

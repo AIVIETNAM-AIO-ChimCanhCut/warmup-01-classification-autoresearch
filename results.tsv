@@ -12,3 +12,4 @@ d0de215	0.999900	discard	XGBoost no subsampling — tied deterministic doesn't r
 72d1aa1	0.999600	discard	GBT n=100 — underfit (train=0.9968 test=0.9966)
 39dd167	0.999900	discard	GBT n=200 — falls to 0.9999 not enough trees at lr=0.05
 2916620	0.999900	discard	GBT depth=3 — train=0.9998 test=0.9999 not converged
+711ec0a	0.999900	discard	GBT depth=4 — test=0.9999 depth=5 is minimum needed
