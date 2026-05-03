@@ -40,7 +40,7 @@ class CustomModel(Model):
         """Initialize the model"""
         self._model = GradientBoostingClassifier(
             n_estimators=300,
-            max_depth=4,
+            max_depth=5,
             learning_rate=0.05,
             subsample=0.8,
             random_state=42,
