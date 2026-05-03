@@ -16,3 +16,4 @@ d0de215	0.999900	discard	XGBoost no subsampling — tied deterministic doesn't r
 ca9c71f	1.000000	keep	GBT lr=0.1 n=150 depth=5 — PERFECT SCORE simpler than n=300
 915b3ea	0.999900	discard	GBT lr=0.1 n=100 — test=0.9999 150 is minimum
 62d8fe3	1.000000	keep	GBT lr=0.2 n=75 depth=5 — PERFECT SCORE even simpler
+85f6915	1.000000	keep	GBT lr=0.3 n=50 depth=5 — PERFECT SCORE simplest yet
