@@ -42,7 +42,6 @@ class CustomModel(Model):
             n_estimators=30,
             max_depth=5,
             learning_rate=0.5,
-            subsample=0.8,
             random_state=42,
         )
 
