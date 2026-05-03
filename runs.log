@@ -112,3 +112,9 @@ Change: lr 0.3→0.5, n_estimators 50→30.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 30 trees suffice)
 Takeaway: The dataset has a very learnable structure; GBT with exact gradients finds it in very few iterations.
 
+--- Exp 20 | commit: 8a5cef1 ---
+Reasoning: Extreme simplification: n=15 with lr=1.0.
+Change: lr 0.5→1.0, n_estimators 30→15.
+Result: train=0.9983 test=0.9979 → discard (lr=1.0 is too aggressive; model doesn't converge properly)
+Takeaway: lr=1.0 causes instability; lr=0.5 with n=30 is near the optimal simplicity boundary.
+
