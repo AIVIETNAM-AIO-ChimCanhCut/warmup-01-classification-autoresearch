@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,7 +38,10 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = DecisionTreeClassifier(
+        self._model = GradientBoostingClassifier(
+            n_estimators=30,
+            max_depth=5,
+            learning_rate=0.5,
             random_state=42,
         )
 
