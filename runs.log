@@ -202,3 +202,9 @@ Change: n_estimators 60→50.
 Result: train=1.0000 test=1.0000 → keep (PERFECT SCORE — 150 max nodes, even simpler)
 Takeaway: 50 trees at depth=2 is sufficient; continuing to push minimum boundary.
 
+--- Exp 35 | commit: a2c1fb4 ---
+Reasoning: Try n=40 to find absolute minimum at depth=2, lr=0.9.
+Change: n_estimators 50→40.
+Result: train=0.9996 test=0.9996 → discard (n=40 insufficient; n=50 at depth=2 lr=0.9 confirmed minimum — 150 max nodes)
+Takeaway: n=50, depth=2, lr=0.9 with 150 max nodes is the simplest confirmed configuration for perfect score.
+
