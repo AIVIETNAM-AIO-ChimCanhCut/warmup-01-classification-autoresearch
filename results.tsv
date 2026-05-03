@@ -34,3 +34,4 @@ cc845fa	0.976400	discard	AdaBoost n=200 lr=0.5 — 0.9764 stump base learner too
 6e18211	1.000000	keep	GBT depth=2 lr=0.9 n=60 — PERFECT SCORE 180 max nodes
 5652fa3	1.000000	keep	GBT depth=2 lr=0.9 n=50 — PERFECT SCORE 150 max nodes
 a2c1fb4	0.999600	discard	GBT depth=2 lr=0.9 n=40 — 0.9996 n=50 is minimum
+69167e9	0.994400	discard	ExtraTreesClassifier n=500 — 0.9944 much worse than GBT

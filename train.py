@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import ExtraTreesClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,10 +38,10 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = ExtraTreesClassifier(
-            n_estimators=500,
-            n_jobs=-1,
-            random_state=42,
+        self._model = GradientBoostingClassifier(
+            n_estimators=50,
+            max_depth=2,
+            learning_rate=0.9,
         )
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
