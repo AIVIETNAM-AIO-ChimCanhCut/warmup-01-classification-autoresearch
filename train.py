@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import AdaBoostClassifier
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,10 +38,10 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = GradientBoostingClassifier(
-            n_estimators=100,
-            max_depth=2,
+        self._model = AdaBoostClassifier(
+            n_estimators=200,
             learning_rate=0.5,
+            random_state=42,
         )
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
