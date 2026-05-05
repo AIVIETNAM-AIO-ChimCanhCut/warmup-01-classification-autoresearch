@@ -214,3 +214,9 @@ Change: Replaced GBT with ExtraTreesClassifier(n=500, n_jobs=-1).
 Result: train=1.0000 test=0.9944 → discard (significantly worse than GBT; random splits don't align with boundary)
 Takeaway: ExtraTrees is much worse than GBT on this dataset; gradient boosting with exact gradient computation is definitively the best approach.
 
+--- Exp 39 | commit: 95f729a ---
+Reasoning: Stochastic subsampling (each tree sees 80% of rows) adds diversity; hypothesis is this allows convergence in fewer trees (40) where deterministic 40 trees failed (test=0.9996 in exp35).
+Change: GBT n_estimators=40, subsample=0.8, depth=2, lr=0.9.
+Result: train=0.9997 test=0.9997 → discard (better than n=40 no-subsample but still short of 1.0000)
+Takeaway: Stochasticity improves slightly but does not bridge the gap; n=50 at depth=2 remains the minimum.
+
