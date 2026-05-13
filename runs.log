@@ -100,3 +100,9 @@ Change: Replaced HistGBT with GradientBoostingClassifier(n=100, depth=3, lr=0.1,
 Result: train=0.9329 test=0.9319 → discard (significantly worse; GBT underfits on 250K rows with these params)
 Takeaway: GBT exact gradient is too slow to use sufficient capacity on this large dataset; HistGBT is the right choice.
 
+--- Exp 18 | commit: 5c7bee0 ---
+Reasoning: PolynomialFeatures degree=2 interactions (45 new pair-wise features) might help HistGBT learn complex joint patterns in a single split.
+Change: Added PolynomialFeatures(degree=2, interaction_only=True) in preprocess_data (10 → 55 features).
+Result: train=0.9462 test=0.9455 → discard (no improvement; tree model already learns pairwise interactions through consecutive splits)
+Takeaway: Explicit polynomial interactions are redundant for gradient boosted trees, confirming the 0.9456 ceiling is a data-level limit.
+
