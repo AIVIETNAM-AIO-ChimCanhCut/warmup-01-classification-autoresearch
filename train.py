@@ -90,6 +90,14 @@ def preprocess_data(
     Args:
         df (pd.DataFrame): Dataset to preprocess
     """
+    x_train = x_train.astype(float)
+    x_test = x_test.astype(float)
+    for col in [6, 7]:  # Subscription Type, Contract Length
+        for val in np.unique(x_train[:, col]):
+            mask = x_train[:, col] == val
+            mean_target = y_train[mask].mean()
+            x_train[mask, col] = mean_target
+            x_test[x_test[:, col] == val, col] = mean_target
     return x_train, y_train, x_test, y_test
 
 
