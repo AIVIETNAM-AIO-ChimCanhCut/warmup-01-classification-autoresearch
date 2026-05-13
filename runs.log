@@ -88,3 +88,9 @@ Change: Added target encoding for Subscription Type (col 6) and Contract Length 
 Result: train=0.9461 test=0.9454 → discard (no improvement; HistGBT already learns optimal splits for ordinal-encoded categories)
 Takeaway: Target encoding is redundant for gradient boosted trees; ordinal encoding works as well.
 
+--- Exp 16 | commit: cb3b517 ---
+Reasoning: Lower min_samples_leaf=10 (from default 20) allows finer leaf splits, potentially capturing borderline cases.
+Change: min_samples_leaf 20→10.
+Result: train=0.9462 test=0.9455 → discard (no meaningful improvement over default; 0.9456 from Exp 13 remains best)
+Takeaway: Leaf granularity doesn't help; the bottleneck is not split resolution.
+
