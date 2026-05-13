@@ -82,3 +82,9 @@ Change: lr 0.1→0.2, max_iter 300→150.
 Result: train=0.9463 test=0.9454 → discard (no improvement over lr=0.1 n=300; lr=0.1 n=300 remains best)
 Takeaway: lr=0.1 n=300 is the sweet spot; pushing lr higher doesn't help.
 
+--- Exp 15 | commit: 30a53b5 ---
+Reasoning: Target encoding replaces ordinal categories with mean churn rate per category, giving the model direct churn signal.
+Change: Added target encoding for Subscription Type (col 6) and Contract Length (col 7) in preprocess_data.
+Result: train=0.9461 test=0.9454 → discard (no improvement; HistGBT already learns optimal splits for ordinal-encoded categories)
+Takeaway: Target encoding is redundant for gradient boosted trees; ordinal encoding works as well.
+
