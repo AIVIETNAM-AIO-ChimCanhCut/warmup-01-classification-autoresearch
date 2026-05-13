@@ -40,7 +40,8 @@ class CustomModel(Model):
         """Initialize the model"""
         self._model = HistGradientBoostingClassifier(
             max_iter=500,
-            max_depth=6,
+            max_depth=None,
+            max_leaf_nodes=127,
             learning_rate=0.05,
         )
 
