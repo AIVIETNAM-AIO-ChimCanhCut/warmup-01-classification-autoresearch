@@ -11,3 +11,4 @@ cd8732c	0.945400	discard	contract_tenure support_x_delay log_total_spend (no imp
 87e326b	0.933200	discard	HistGBT + threshold optimization (overfit on train)
 e5a4263	0.945400	discard	HistGBT early stopping (same as fixed 500 iters)
 5bedde1	0.941800	discard	MLPClassifier 256-128-64 + StandardScaler (worse than HistGBT)
+fb87068	0.945600	keep	HistGBT lr=0.1 max_iter=300 (marginal gain + simpler)

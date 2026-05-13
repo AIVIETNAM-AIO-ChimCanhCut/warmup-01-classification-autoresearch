@@ -70,3 +70,9 @@ Change: Replaced HistGBT with MLPClassifier(256-128-64, relu, adam, batch=1024, 
 Result: train=0.9479 test=0.9418 → discard (worse than HistGBT 0.9454; slight overfitting)
 Takeaway: MLP underperforms HistGBT here; tree-based methods are better suited to this tabular dataset.
 
+--- Exp 13 | commit: fb87068 ---
+Reasoning: Higher learning rate (0.1) with fewer iterations may find a different and better convergence trajectory.
+Change: lr 0.05→0.1, max_iter 500→300.
+Result: train=0.9462 test=0.9456 → keep (+0.0002 improvement AND simpler model with fewer iterations)
+Takeaway: lr=0.1 with n=300 slightly outperforms lr=0.05 with n=500; will continue pushing lr higher.
+
