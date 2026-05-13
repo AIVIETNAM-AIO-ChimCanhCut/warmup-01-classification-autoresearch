@@ -94,3 +94,9 @@ Change: min_samples_leaf 20→10.
 Result: train=0.9462 test=0.9455 → discard (no meaningful improvement over default; 0.9456 from Exp 13 remains best)
 Takeaway: Leaf granularity doesn't help; the bottleneck is not split resolution.
 
+--- Exp 17 | commit: dfbe777 ---
+Reasoning: GBT (exact gradients) outperformed HistGBT on the prior smaller dataset; with subsample=0.5 for speed, it might still outperform here.
+Change: Replaced HistGBT with GradientBoostingClassifier(n=100, depth=3, lr=0.1, subsample=0.5).
+Result: train=0.9329 test=0.9319 → discard (significantly worse; GBT underfits on 250K rows with these params)
+Takeaway: GBT exact gradient is too slow to use sufficient capacity on this large dataset; HistGBT is the right choice.
+
