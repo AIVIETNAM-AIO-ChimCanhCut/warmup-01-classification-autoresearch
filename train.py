@@ -1,7 +1,8 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.preprocessing import PolynomialFeatures
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,11 +39,11 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = GradientBoostingClassifier(
-            n_estimators=100,
-            max_depth=3,
+        self._model = HistGradientBoostingClassifier(
+            max_iter=300,
+            max_depth=None,
+            max_leaf_nodes=127,
             learning_rate=0.1,
-            subsample=0.5,
         )
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
@@ -90,6 +91,9 @@ def preprocess_data(
     Args:
         df (pd.DataFrame): Dataset to preprocess
     """
+    poly = PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)
+    x_train = poly.fit_transform(x_train)
+    x_test = poly.transform(x_test)
     return x_train, y_train, x_test, y_test
 
 
