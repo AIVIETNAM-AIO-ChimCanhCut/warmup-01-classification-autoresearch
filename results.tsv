@@ -1,1 +1,11 @@
 commit	test_f1	status	description
+d78137d	0.841600	keep	baseline LogisticRegression
+db6fdb7	0.920600	keep	GradientBoostingClassifier n=50 depth=2 lr=0.9 (prior winner)
+5a1d001	0.941900	keep	HistGradientBoostingClassifier max_iter=500 depth=6 lr=0.05
+3d32459	0.942000	discard	add 4 interaction features (negligible gain)
+bb6a884	0.945400	keep	HistGBT max_depth=None max_leaf_nodes=127 lr=0.05
+1f67513	0.945500	discard	max_leaf_nodes=255 (negligible gain over 127)
+7968e12	0.945500	discard	HistGBT max_iter=1000 (no gain over 500 iters)
+5d1b4c8	0.942300	discard	XGBoost hist n=500 depth=6 lr=0.05 (worse than HistGBT)
+cd8732c	0.945400	discard	contract_tenure support_x_delay log_total_spend (no improvement)
+87e326b	0.933200	discard	HistGBT + threshold optimization (overfit on train)

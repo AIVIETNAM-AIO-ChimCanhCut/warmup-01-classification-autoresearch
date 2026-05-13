@@ -256,3 +256,9 @@ Change: Added 3 engineered features in preprocess_dataframe.
 Result: train=0.9461 test=0.9454 → discard (identical to no-feature-engineering; tree model already learns these patterns)
 Takeaway: Tree models implicitly model feature interactions; explicit engineering is redundant. Need a different strategy.
 
+--- Exp 10 | commit: 87e326b ---
+Reasoning: The model optimizes cross-entropy loss; finding the F1-maximizing threshold on training probabilities might extract more F1.
+Change: Added threshold search (linspace 0.1–0.9, 81 steps) in train(); predict() uses best threshold.
+Result: train=0.9522 test=0.9332 → discard (threshold overfit to training set; test F1 dropped from 0.9454 to 0.9332)
+Takeaway: Threshold tuning on training data overfits; default 0.5 threshold is better for generalization.
+
