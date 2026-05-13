@@ -10,7 +10,7 @@ def load_raw_dataset() -> pd.DataFrame:
     Returns:
         pd.DataFrame: Loaded dataset
     """
-    df = pd.read_csv("data/customer_churn_train.csv")
+    df = pd.read_csv("data/customer_churn.csv")
     df = df.drop(columns=["CustomerID"])
     df = df[df["Churn"].notna()]
     df["Gender"] = df["Gender"].map({"Male": 0, "Female": 1})
