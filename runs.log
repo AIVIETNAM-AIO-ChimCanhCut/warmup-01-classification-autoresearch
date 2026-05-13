@@ -76,3 +76,9 @@ Change: lr 0.05→0.1, max_iter 500→300.
 Result: train=0.9462 test=0.9456 → keep (+0.0002 improvement AND simpler model with fewer iterations)
 Takeaway: lr=0.1 with n=300 slightly outperforms lr=0.05 with n=500; will continue pushing lr higher.
 
+--- Exp 14 | commit: e6f1cb1 ---
+Reasoning: lr=0.2 with n=150 — continue pushing learning rate to find simpler converging config.
+Change: lr 0.1→0.2, max_iter 300→150.
+Result: train=0.9463 test=0.9454 → discard (no improvement over lr=0.1 n=300; lr=0.1 n=300 remains best)
+Takeaway: lr=0.1 n=300 is the sweet spot; pushing lr higher doesn't help.
+
