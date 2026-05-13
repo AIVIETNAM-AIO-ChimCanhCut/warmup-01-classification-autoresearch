@@ -39,10 +39,10 @@ class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
         self._model = HistGradientBoostingClassifier(
-            max_iter=300,
+            max_iter=150,
             max_depth=None,
             max_leaf_nodes=127,
-            learning_rate=0.1,
+            learning_rate=0.2,
         )
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
