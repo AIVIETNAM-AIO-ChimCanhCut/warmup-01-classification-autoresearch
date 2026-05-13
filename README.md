@@ -8,7 +8,9 @@ The LLM runs a fully autonomous research loop on a customer churn dataset. Start
 
 ## Results summary
 
-After **39 experiments**, the research loop achieved a **perfect test F1 score of 1.0000**.
+### Session 1 (small dataset, 39 experiments) — perfect score
+
+After **39 experiments** on the original small dataset, the research loop achieved a **perfect test F1 score of 1.0000**.
 
 | Model | n_estimators | max_depth | learning_rate | Test F1 |
 |---|---|---|---|---|
@@ -17,17 +19,37 @@ After **39 experiments**, the research loop achieved a **perfect test F1 score o
 | GradientBoostingClassifier | 300 | 5 | 0.05 | **1.0000** |
 | GradientBoostingClassifier (simplified) | 50 | 2 | 0.9 | **1.0000** |
 
-The final model uses sklearn's `GradientBoostingClassifier` with only 3 non-default hyperparameters:
+Key finding: exact gradient computation (sklearn GBT) outperforms histogram-based methods on the small dataset. The winning model used only 3 non-default hyperparameters and converged to a perfect decision boundary.
+
+### Session 2 (505K-row dataset, 18 experiments) — best test F1: 0.9456
+
+A new 505K-row dataset was introduced. The prior winning model (GBT n=50, depth=2, lr=0.9) dropped to 0.9206 — the larger, noisier dataset requires a different approach.
+
+| Model | Config | Test F1 |
+|---|---|---|
+| LogisticRegression | baseline | 0.8416 |
+| GradientBoostingClassifier | n=50, depth=2, lr=0.9 (prior winner) | 0.9206 |
+| HistGradientBoostingClassifier | max_iter=500, depth=6, lr=0.05 | 0.9419 |
+| HistGradientBoostingClassifier | max_iter=500, max_leaf_nodes=127, lr=0.05 | 0.9454 |
+| **HistGradientBoostingClassifier** | **max_iter=300, max_leaf_nodes=127, lr=0.1** | **0.9456** |
+
+The current best model:
 
 ```python
-GradientBoostingClassifier(
-    n_estimators=45,
-    max_depth=2,
-    learning_rate=0.9,
+HistGradientBoostingClassifier(
+    max_iter=300,
+    max_depth=None,
+    max_leaf_nodes=127,
+    learning_rate=0.1,
 )
 ```
 
-Key finding: exact gradient computation (sklearn GBT) outperforms histogram-based methods (HistGBT, XGBoost) on this dataset. The winning model is extremely compact — depth-2 trees at an aggressive learning rate converge to a perfect decision boundary in very few iterations.
+Key findings from Session 2:
+- **HistGBT dominates** on the large dataset; exact GBT and XGBoost are slower and worse.
+- **Model converges at ~300 iterations** with lr=0.1; more iterations yield no gain.
+- **Feature engineering is redundant** for gradient boosted trees — ratio features, target encoding, and polynomial interactions all failed to improve beyond the raw-feature baseline.
+- **MLP with StandardScaler** underperforms HistGBT (0.9418 vs 0.9456) and shows slight overfitting.
+- The **0.9456 ceiling** appears to be a data-level limit (train ≈ test throughout), suggesting irreducible noise near the Bayes error for this feature set.
 
 ## Project structure
 
@@ -38,14 +60,14 @@ Key finding: exact gradient computation (sklearn GBT) outperforms histogram-base
 ├── results.tsv       # Tab-separated log of every experiment (commit, score, status, description)
 ├── runs.log          # Narrative reasoning log — hypothesis, change, result, takeaway per experiment
 ├── data/
-│   └── customer_churn_train.csv   # Input dataset
+│   └── customer_churn.csv         # Input dataset (505K rows)
 ├── program.md        # Full research protocol and loop instructions for the LLM
 └── pyproject.toml    # Python dependencies
 ```
 
 ## Dataset
 
-The dataset (`data/customer_churn_train.csv`) contains customer-level features for binary churn classification. Categorical features are label-encoded in `preprocess.py`:
+The dataset (`data/customer_churn.csv`) contains customer-level features for binary churn classification. Categorical features are label-encoded in `preprocess.py`:
 
 - `Gender`: Male → 0, Female → 1
 - `Subscription Type`: Basic → 0, Standard → 1, Premium → 2
@@ -68,14 +90,14 @@ uv sync
 uv run train.py
 ```
 
-Output:
+Output (Session 2 best):
 
 ```
 ===================================
        Model Performance Report
 ===================================
-  Train F1 Score : 1.0000
-  Test  F1 Score : 1.0000
+  Train F1 Score : 0.9462
+  Test  F1 Score : 0.9456
 ===================================
 ```
 
