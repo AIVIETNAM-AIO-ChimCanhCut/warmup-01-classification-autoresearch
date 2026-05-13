@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -38,11 +38,7 @@ class Model(ABC):
 class CustomModel(Model):
     def __init__(self) -> None:
         """Initialize the model"""
-        self._model = GradientBoostingClassifier(
-            n_estimators=45,
-            max_depth=2,
-            learning_rate=0.9,
-        )
+        self._model = LogisticRegression()
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
         """Make prediction given the input features
