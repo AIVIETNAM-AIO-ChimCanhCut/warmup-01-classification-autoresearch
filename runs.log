@@ -64,3 +64,9 @@ Change: max_iter=1000, early_stopping=True, validation_fraction=0.1, n_iter_no_c
 Result: train=0.9461 test=0.9454 → discard (identical to fixed 500 iters; model already at convergence)
 Takeaway: The model genuinely converges at ~500 iterations with lr=0.05; no improvement from early stopping.
 
+--- Exp 12 | commit: 5bedde1 ---
+Reasoning: MLPClassifier with StandardScaler is a completely different inductive bias — might capture non-linear patterns that gradient boosting misses.
+Change: Replaced HistGBT with MLPClassifier(256-128-64, relu, adam, batch=1024, max_iter=100) + StandardScaler in preprocess_data.
+Result: train=0.9479 test=0.9418 → discard (worse than HistGBT 0.9454; slight overfitting)
+Takeaway: MLP underperforms HistGBT here; tree-based methods are better suited to this tabular dataset.
+
