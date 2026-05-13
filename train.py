@@ -43,6 +43,7 @@ class CustomModel(Model):
             max_depth=None,
             max_leaf_nodes=127,
             learning_rate=0.1,
+            min_samples_leaf=10,
         )
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
