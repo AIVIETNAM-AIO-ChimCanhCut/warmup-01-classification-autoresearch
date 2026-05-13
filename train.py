@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.preprocessing import PolynomialFeatures
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -91,9 +90,6 @@ def preprocess_data(
     Args:
         df (pd.DataFrame): Dataset to preprocess
     """
-    poly = PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)
-    x_train = poly.fit_transform(x_train)
-    x_test = poly.transform(x_test)
     return x_train, y_train, x_test, y_test
 
 
