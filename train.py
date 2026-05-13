@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.metrics import f1_score
 from preprocess import load_raw_dataset, split_data, calculate_f1_score
 
 
@@ -45,7 +44,6 @@ class CustomModel(Model):
             max_leaf_nodes=127,
             learning_rate=0.05,
         )
-        self._threshold = 0.5
 
     def train(self, x_train: np.ndarray, y_train: np.ndarray) -> None:
         """Make prediction given the input features
@@ -54,13 +52,6 @@ class CustomModel(Model):
             x (np.ndarray): input features of shape (rows, cols)
         """
         self._model.fit(x_train, y_train)
-        proba = self._model.predict_proba(x_train)[:, 1]
-        best_thresh, best_f1 = 0.5, 0.0
-        for t in np.linspace(0.1, 0.9, 81):
-            f1 = f1_score(y_train, (proba >= t).astype(int))
-            if f1 > best_f1:
-                best_f1, best_thresh = f1, t
-        self._threshold = best_thresh
 
     def predict(self, x: np.ndarray) -> np.ndarray:
         """Make prediction given the input features
@@ -71,8 +62,7 @@ class CustomModel(Model):
         Returns:
             np.array: The prediction
         """
-        proba = self._model.predict_proba(x)[:, 1]
-        return (proba >= self._threshold).astype(int)
+        return self._model.predict(x)
 
 
 # <-------- Start end implementing your model here -------->
