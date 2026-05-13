@@ -11,3 +11,7 @@ wheels/
 
 # Experiment run
 run.log
+
+# Ruff caching
+.ruff_cache
+
